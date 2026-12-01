@@ -43,8 +43,10 @@ async def main():
                 
                 for msg in new_msgs:
                     await msg.forward_to(dest_entity)
+                    await asyncio.sleep(1)
+                    await client.send_message(dest_entity, "قدم")
                     last_ids[chat_key] = msg.id
-                    print(f"✅ تم تحويل رسالة {msg.id} من {chat_id}")
+                    print(f"✅ تم تحويل رسالة {msg.id} من {chat_id} وإرسال أمر قدم")
                     await asyncio.sleep(2)
             except Exception as e:
                 print(f"❌ خطأ في {chat_id}: {e}")
